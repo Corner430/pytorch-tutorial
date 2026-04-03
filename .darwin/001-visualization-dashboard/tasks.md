@@ -275,7 +275,7 @@
 - **关联 AC**: AC-1
 - **前置依赖**: Task 4
 - **步骤**:
-  - [ ] 1. **RED** — 写失败测试
+  - [x] 1. **RED** — 写失败测试
     ```python
     # tests/routes/test_api.py (追加)
     def test_tutorials_endpoint_returns_list():
@@ -299,12 +299,12 @@
             assert 'path' in tutorial
             assert 'category' in tutorial
     ```
-  - [ ] 2. **Verify RED** — 运行测试确认失败
+  - [x] 2. **Verify RED** — 运行测试确认失败
     ```bash
     pytest tests/routes/test_api.py::test_tutorials_endpoint_returns_list -v
     # 期望：FAIL - 404 Not Found
     ```
-  - [ ] 3. **GREEN** — 写最小实现
+  - [x] 3. **GREEN** — 写最小实现
     ```python
     # server/routes/api.py (追加)
     from server.services.tutorial_scanner import TutorialScanner
@@ -319,12 +319,12 @@
             'total': len(tutorial_list)
         })
     ```
-  - [ ] 4. **Verify GREEN** — 运行测试确认通过
+  - [x] 4. **Verify GREEN** — 运行测试确认通过
     ```bash
     pytest tests/routes/test_api.py -v
     # 期望：PASS
     ```
-  - [ ] 5. **REFACTOR** — 添加错误处理
+  - [x] 5. **REFACTOR** — 添加错误处理
     ```python
     # server/routes/api.py (更新 tutorials 函数)
     @api_bp.route('/tutorials')
@@ -342,7 +342,7 @@
                 'message': str(e)
             }), 500
     ```
-  - [ ] 6. **COMMIT**
+  - [x] 6. **COMMIT**
     ```bash
     git add . && git commit -m "feat: add /api/tutorials endpoint"
     ```
