@@ -13,7 +13,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'cd .. && python -m server.app',
+    command: 'cd .. && python3 -m server.app',
     url: 'http://localhost:5000',
     reuseExistingServer: !process.env.CI,
     timeout: 10000,
