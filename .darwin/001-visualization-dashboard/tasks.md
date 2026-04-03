@@ -24,12 +24,12 @@
 - **关联**: 无（基础设施）
 - **前置依赖**: 无
 - **步骤**:
-  - [ ] 1. 创建 `server/` 目录结构
+  - [x] 1. 创建 `server/` 目录结构
     ```bash
     mkdir -p server/routes server/services
     touch server/__init__.py server/routes/__init__.py server/services/__init__.py
     ```
-  - [ ] 2. 创建 `server/config.py` 配置文件
+  - [x] 2. 创建 `server/config.py` 配置文件
     ```python
     # server/config.py
     import os
@@ -39,21 +39,21 @@
     STATIC_FOLDER = os.path.join(BASE_DIR, 'web')
     PORT = 5000
     ```
-  - [ ] 3. 创建 `requirements.txt`
+  - [x] 3. 创建 `requirements.txt`
     ```text
     Flask>=2.0.0
     pytest>=7.0.0
     ```
-  - [ ] 4. 创建 `tests/__init__.py`
+  - [x] 4. 创建 `tests/__init__.py`
     ```bash
     touch tests/__init__.py
     ```
-  - [ ] 5. 安装依赖并验证
+  - [x] 5. 安装依赖并验证
     ```bash
     pip install -r requirements.txt
     python -c "import flask; import pytest; print('Dependencies OK')"
     ```
-  - [ ] 6. **COMMIT**
+  - [x] 6. **COMMIT**
     ```bash
     git add . && git commit -m "chore: init project scaffold and config"
     ```
@@ -71,7 +71,7 @@
 - **关联 DR**: DR-2（运行时实时扫描）
 - **前置依赖**: Task 1
 - **步骤**:
-  - [ ] 1. **RED** — 写失败测试
+  - [x] 1. **RED** — 写失败测试
     ```python
     # tests/services/test_tutorial_scanner.py
     import os
@@ -101,12 +101,12 @@
             tutorials = scanner.scan()
             assert tutorials == []
     ```
-  - [ ] 2. **Verify RED** — 运行测试确认失败
+  - [x] 2. **Verify RED** — 运行测试确认失败
     ```bash
     pytest tests/services/test_tutorial_scanner.py -v
     # 期望：FAIL - ImportError or AttributeError
     ```
-  - [ ] 3. **GREEN** — 写最小实现
+  - [x] 3. **GREEN** — 写最小实现
     ```python
     # server/services/tutorial_scanner.py
     import os
@@ -142,13 +142,13 @@
             
             return tutorials
     ```
-  - [ ] 4. **Verify GREEN** — 运行测试确认通过
+  - [x] 4. **Verify GREEN** — 运行测试确认通过
     ```bash
     pytest tests/services/test_tutorial_scanner.py -v
     # 期望：PASS
     ```
-  - [ ] 5. **REFACTOR** — 添加类型注解和文档字符串
-  - [ ] 6. **COMMIT**
+  - [x] 5. **REFACTOR** — 添加类型注解和文档字符串
+  - [x] 6. **COMMIT**
     ```bash
     git add . && git commit -m "feat: add TutorialScanner service"
     ```
