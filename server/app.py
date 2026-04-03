@@ -3,6 +3,7 @@
 from flask import Flask
 
 from server.config import STATIC_FOLDER
+from server.routes.api import api_bp
 
 
 def create_app() -> Flask:
@@ -13,4 +14,5 @@ def create_app() -> Flask:
         Flask: Configured Flask application instance
     """
     app = Flask(__name__, static_folder=STATIC_FOLDER, static_url_path='')
+    app.register_blueprint(api_bp)
     return app
