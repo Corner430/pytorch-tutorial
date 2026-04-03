@@ -164,7 +164,7 @@
 - **关联 DR**: DR-1（Flask 统一服务）
 - **前置依赖**: Task 2
 - **步骤**:
-  - [ ] 1. **RED** — 写失败测试
+  - [x] 1. **RED** — 写失败测试
     ```python
     # tests/test_app.py
     from server.app import create_app
@@ -178,12 +178,12 @@
         app = create_app()
         assert app.static_folder is not None
     ```
-  - [ ] 2. **Verify RED** — 运行测试确认失败
+  - [x] 2. **Verify RED** — 运行测试确认失败
     ```bash
     pytest tests/test_app.py -v
     # 期望：FAIL - ImportError: cannot import name 'create_app'
     ```
-  - [ ] 3. **GREEN** — 写最小实现
+  - [x] 3. **GREEN** — 写最小实现
     ```python
     # server/app.py
     from flask import Flask
@@ -193,13 +193,13 @@
         app = Flask(__name__, static_folder=STATIC_FOLDER, static_url_path='')
         return app
     ```
-  - [ ] 4. **Verify GREEN** — 运行测试确认通过
+  - [x] 4. **Verify GREEN** — 运行测试确认通过
     ```bash
     pytest tests/test_app.py -v
     # 期望：PASS
     ```
-  - [ ] 5. **REFACTOR** — 添加配置加载逻辑
-  - [ ] 6. **COMMIT**
+  - [x] 5. **REFACTOR** — 添加配置加载逻辑
+  - [x] 6. **COMMIT**
     ```bash
     git add . && git commit -m "feat: add Flask app factory"
     ```
@@ -217,7 +217,7 @@
 - **关联 AC**: AC-2
 - **前置依赖**: Task 3
 - **步骤**:
-  - [ ] 1. **RED** — 写失败测试
+  - [x] 1. **RED** — 写失败测试
     ```python
     # tests/routes/test_api.py
     from server.app import create_app
@@ -229,12 +229,12 @@
         assert response.status_code == 200
         assert response.get_json() == {'status': 'ok'}
     ```
-  - [ ] 2. **Verify RED** — 运行测试确认失败
+  - [x] 2. **Verify RED** — 运行测试确认失败
     ```bash
     pytest tests/routes/test_api.py -v
     # 期望：FAIL - 404 Not Found
     ```
-  - [ ] 3. **GREEN** — 写最小实现
+  - [x] 3. **GREEN** — 写最小实现
     ```python
     # server/routes/api.py
     from flask import Blueprint, jsonify
@@ -245,7 +245,7 @@
     def health():
         return jsonify({'status': 'ok'})
     ```
-  - [ ] 4. 在 app.py 中注册蓝图
+  - [x] 4. 在 app.py 中注册蓝图
     ```python
     # server/app.py (更新)
     from flask import Flask
@@ -257,12 +257,12 @@
         app.register_blueprint(api_bp)
         return app
     ```
-  - [ ] 5. **Verify GREEN** — 运行测试确认通过
+  - [x] 5. **Verify GREEN** — 运行测试确认通过
     ```bash
     pytest tests/routes/test_api.py -v
     # 期望：PASS
     ```
-  - [ ] 6. **COMMIT**
+  - [x] 6. **COMMIT**
     ```bash
     git add . && git commit -m "feat: add /api/health endpoint"
     ```
